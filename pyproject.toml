@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "pytest-cov>=5,<8", "ruff>=0.6,<1"]
+web = ["streamlit>=1.50,<2"]
 
 [project.scripts]
 expenses = "expense_manager.cli:run"

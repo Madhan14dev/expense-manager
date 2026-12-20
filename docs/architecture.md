@@ -2,12 +2,13 @@
 
 ```text
 CLI (cli.py)                 parse arguments, print results, set exit code
+Web demo (web.py)            Streamlit page, an alternative to the CLI
   |
 ExpenseService (service.py)  business rules; validates all input (validation.py)
   |
 ExpenseRepository            abstract interface (storage/base.py)
   |
-  +-- InMemoryExpenseRepository   tests; also the engine inside the JSON store
+  +-- InMemoryExpenseRepository   web demo, tests, and the engine of the JSON store
   +-- JsonExpenseRepository       one JSON file
   +-- SqliteExpenseRepository     one SQLite database (default)
 ```
@@ -49,6 +50,8 @@ IDs are never reused after deletion, in any backend.
 
 ## Known limitations
 
+- The web demo has no login, so it keeps each visitor's data in memory and loses it
+  when the session ends.
 - The JSON backend has no file locking: two simultaneous writers can lose an
   update. Use SQLite if that matters.
 - Summaries load matching rows into Python. This is fine for personal data; a

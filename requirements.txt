@@ -1,0 +1,2 @@
+# Used by Streamlit Community Cloud. For development, see README.md.
+-e .[web]

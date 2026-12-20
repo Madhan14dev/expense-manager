@@ -1,7 +1,8 @@
-# P01 - Personal Expense Manager
+# Personal Expense Manager
 
 A command-line expense tracker: record, categorize, summarize and export personal
 spending. Stores data in SQLite (default) or JSON, and has no runtime dependencies.
+An optional web page shows the same features in a browser.
 
 ## Setup
 
@@ -10,7 +11,7 @@ Requires Python 3.11 or newer. On Windows, from this folder in PowerShell:
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,web]"
 ```
 
 On macOS or Linux, use `python3 -m venv .venv` and `source .venv/bin/activate`.
@@ -34,12 +35,24 @@ Run `expenses --help` or `expenses COMMAND --help` for all options.
 Categories: food, transport, housing, utilities, health, education,
 entertainment, shopping, other.
 
+## Web demo
+
+```powershell
+streamlit run src/expense_manager/web.py
+```
+
+Then open [http://localhost:8501](http://localhost:8501). The page has no login, so every visitor gets a
+private copy of the sample data, kept in memory only. It never reads or changes the
+expenses you record with the `expenses` command.
+
 ## Configuration
 
-| Variable | Default | Meaning |
-| -------- | ------- | ------- |
-| `EXPENSES_BACKEND` | `sqlite` | `sqlite` or `json` |
-| `EXPENSES_DATA_DIR` | `.expense-manager` in your home folder | Where data is stored |
+These settings apply to the `expenses` command.
+
+| Variable              | Default                                  | Meaning                |
+| --------------------- | ---------------------------------------- | ---------------------- |
+| `EXPENSES_BACKEND`  | `sqlite`                               | `sqlite` or `json` |
+| `EXPENSES_DATA_DIR` | `.expense-manager` in your home folder | Where data is stored   |
 
 The backends are separate stores; switching does not move existing records.
 
@@ -53,6 +66,7 @@ p01-expense-manager/
 │   └── decisions/           architecture decision records
 ├── src/expense_manager/
 │   ├── cli.py               commands and output
+│   ├── web.py               Streamlit web demo
 │   ├── service.py           business operations
 │   ├── validation.py        text to typed values
 │   ├── models.py            domain objects
@@ -63,6 +77,7 @@ p01-expense-manager/
 ├── tests/
 │   ├── unit/                logic in isolation
 │   └── integration/         real files, databases and commands
+├── requirements.txt         dependencies for hosting the web demo
 └── pyproject.toml
 ```
 
