@@ -4,6 +4,9 @@ A command-line expense tracker: record, categorize, summarize and export persona
 spending. Stores data in SQLite (default) or JSON, and has no runtime dependencies.
 An optional web page shows the same features in a browser.
 
+**[Try the live demo](https://madhan-expense-manager.streamlit.app/)** with sample data, no
+sign-in needed. If the app is asleep, wake it and allow a moment for it to start.
+
 ## Setup
 
 Requires Python 3.11 or newer. On Windows, from this folder in PowerShell:
